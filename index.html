@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Asad Jevan</title>
+<meta name="description" content="Projects by Asad Jevan — AI, web, games and digital experiments.">
+<meta name="theme-color" content="#F8F6F0">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F6F0; --bg-alt:#F1EFE8; --surface:#FFFFFF;
+  --text:#181818; --muted:#646464;
+  --accent:#E36B3F; --accent-btn:#D65A2F; --accent-btn-hover:#C24E27;
+  --sage:#557C71; --champagne:#D6A86A; --border:#E7E3DA;
+  --shadow:0 1px 2px rgba(20,18,12,.04),0 8px 24px rgba(20,18,12,.06);
+  --shadow-lg:0 4px 10px rgba(20,18,12,.06),0 20px 44px rgba(20,18,12,.10);
+  --radius-sm:10px; --radius-md:16px; --radius-lg:24px;
+  --head:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --container:1180px;
+}
+[data-theme="dark"]{
+  --bg:#111412; --bg-alt:#1A1E1C; --surface:#222624;
+  --text:#F8F6F0; --muted:#A6A6A6;
+  --accent:#F0906A; --border:#2A2E2C;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.30);
+  --shadow-lg:0 4px 10px rgba(0,0,0,.4),0 20px 44px rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:clip;transition:background .45s ease,color .45s ease;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.12;letter-spacing:-.03em}
+p{color:var(--muted)}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:6px}
+.container{width:min(100% - 2rem,var(--container));margin-inline:auto}
+.skip{position:fixed;top:-60px;left:1rem;z-index:2000;background:var(--accent-btn);color:#fff;padding:.6rem 1rem;border-radius:8px;font-weight:600;transition:top .25s}
+.skip:focus{top:1rem}
+.top{position:sticky;top:0;z-index:100;background:rgba(248,246,240,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+[data-theme="dark"] .top{background:rgba(17,20,18,.86)}
+.top.scrolled{border-bottom-color:var(--border);box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--head);font-weight:700;font-size:1.02rem}
+.brand-mark{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--champagne));color:#fff;font-size:.82rem;font-weight:700;flex-shrink:0}
+.top-right{display:flex;align-items:center;gap:.5rem}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;transition:border-color .2s,background .2s}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn .moon{display:none}
+[data-theme="dark"] .icon-btn .sun{display:none}
+[data-theme="dark"] .icon-btn .moon{display:block}
+.admin-link{font-family:var(--head);font-size:.78rem;font-weight:600;color:var(--muted);padding:.45rem .8rem;border:1px solid var(--border);border-radius:100px;transition:color .2s,border-color .2s}
+.admin-link:hover{color:var(--accent);border-color:var(--accent)}
+.hero{padding:clamp(2.5rem,7vw,5rem) 0 1.5rem}
+.eyebrow{display:inline-block;font-family:var(--head);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:1rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);margin-bottom:.5rem}
+.hero-sub{max-width:56ch;font-size:1.05rem;margin-bottom:1.75rem}
+.stats{display:flex;flex-wrap:wrap;gap:.75rem 2rem}
+.stat{display:flex;flex-direction:column;gap:.1rem}
+.stat b{font-family:var(--head);font-size:1.5rem;font-weight:700;line-height:1}
+.stat span{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.toolbar{padding:1.5rem 0 2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search input{width:100%;padding:.7rem .9rem .7rem 2.4rem;border:1px solid var(--border);border-radius:100px;background:var(--surface);color:var(--text);font-size:.92rem;transition:border-color .2s,box-shadow .2s}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,107,63,.14)}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{padding:.5rem 1rem;border-radius:100px;border:1px solid var(--border);background:var(--surface);font-family:var(--head);font-size:.82rem;font-weight:600;color:var(--muted);transition:all .2s var(--ease);white-space:nowrap}
+.chip:hover{border-color:var(--champagne);color:var(--text)}
+.chip.active{background:var(--accent-btn);border-color:var(--accent-btn);color:#fff}
+.sort{margin-left:auto}
+.sort select{padding:.55rem .9rem;border:1px solid var(--border);border-radius:100px;background:var(--surface);color:var(--text);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;padding-bottom:3rem}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--champagne)}
+.card:focus-visible{outline:2px solid var(--accent)}
+.cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-alt)}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .cover img{transform:scale(1.05)}
+.cover-gen{width:100%;height:100%;display:grid;place-items:center}
+.cover-gen span{font-family:var(--head);font-weight:700;font-size:2.6rem;color:rgba(24,24,24,.35);letter-spacing:-.02em}
+.pill{position:absolute;top:.8rem;left:.8rem;font-family:var(--head);font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.3rem .6rem;border-radius:100px;background:rgba(255,255,255,.92);color:var(--text);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.pill.live{color:#1e7d4f}
+.pill.progress{color:#b07a1e}
+.pill.concept{color:#6b5b8a}
+.pill.archived{color:#666}
+.card-body{padding:1.25rem 1.25rem .5rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.12rem}
+.card-body p{font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.35rem}
+.tags span{font-size:.7rem;padding:.22rem .55rem;border-radius:6px;background:var(--bg-alt);color:var(--muted);border:1px solid var(--border)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem 1rem;font-size:.8rem;color:var(--muted)}
+.card-foot .go{display:inline-flex;align-items:center;gap:.3rem;font-weight:600;color:var(--accent);transition:gap .2s}
+.card:hover .card-foot .go{gap:.55rem}
+.empty{text-align:center;padding:4rem 1rem;color:var(--muted)}
+.empty h2{font-size:1.5rem;color:var(--text);margin-bottom:.5rem}
+.modal{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.modal.open{visibility:visible;opacity:1}
+.backdrop{position:absolute;inset:0;background:rgba(8,8,8,.55);backdrop-filter:blur(6px)}
+.sheet{position:relative;width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);transform:translateY(24px) scale(.97);transition:transform .4s var(--ease)}
+.modal.open .sheet{transform:none}
+.sheet-cover{aspect-ratio:16/8;overflow:hidden;background:var(--bg-alt);position:relative}
+.sheet-cover img{width:100%;height:100%;object-fit:cover}
+.sheet-body{padding:1.6rem}
+.sheet-body h2{font-size:1.5rem;margin-bottom:.35rem}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:var(--muted);margin-bottom:1rem;align-items:center}
+.sheet-body p{font-size:.96rem;line-height:1.7;margin-bottom:1.1rem}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem 1.2rem;border-radius:100px;font-family:var(--head);font-weight:600;font-size:.88rem;border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent-btn);color:#fff}
+.btn-primary:hover{background:var(--accent-btn-hover)}
+.btn-secondary{border-color:var(--border);color:var(--text)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.close{position:absolute;top:.9rem;right:.9rem;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted);display:grid;place-items:center;z-index:2;transition:color .2s,border-color .2s,rotate .4s}
+.close:hover{color:var(--accent);border-color:var(--accent);rotate:90deg}
+.foot{border-top:1px solid var(--border);padding:2.5rem 0 2rem;background:var(--surface)}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted)}
+.foot a:hover{color:var(--accent)}
+@media(max-width:640px){
+  .toolbar{gap:.75rem}
+  .sort{margin-left:0;width:100%}
+  .sort select{width:100%}
+  .stats{gap:.6rem 1.4rem}
+  .sheet-body{padding:1.2rem}
+  .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to projects</a>
+<header class="top" id="top">
+  <div class="container top-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AJ</span>
+      <span>Asad Jevan · Projects</span>
+    </a>
+    <div class="top-right">
+      <a class="admin-link" href="admin/">Admin</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Selected work</span>
+      <h1>Projects</h1>
+      <p class="hero-sub">Things I have built, broken, shipped and learned from — websites, games, AI experiments and digital tools.</p>
+      <div class="stats">
+        <div class="stat"><b id="stat-total">0</b><span>Projects</span></div>
+        <div class="stat"><b id="stat-cats">0</b><span>Categories</span></div>
+        <div class="stat"><b id="stat-years">—</b><span>Years</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="container">
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search projects, tags…" aria-label="Search projects">
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      <div class="sort">
+        <select id="sort" aria-label="Sort projects">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="az">A → Z</option>
+          <option value="featured">Featured first</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h2>No projects found</h2>
+      <p>Try a different search or category.</p>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="container foot-in">
+    <span>© <span id="year"></span> Asad Jevan</span>
+    <span><a href="https://romaannexus.online" target="_blank" rel="noopener">Romaannexus ↗</a></span>
+  </div>
+</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="backdrop" data-close></div>
+  <div class="sheet">
+    <button class="close" data-close aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="sheet-cover" id="m-cover"></div>
+    <div class="sheet-body">
+      <h2 id="m-title"></h2>
+      <div class="sheet-meta" id="m-meta"></div>
+      <p id="m-desc"></p>
+      <div class="tags" id="m-tags"></div>
+      <div class="sheet-actions" id="m-actions"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var root = document.documentElement;
+  try{
+    var saved = localStorage.getItem('pj-theme');
+    if(!saved) saved = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.dataset.theme = saved;
+  }catch(e){}
+  $('#theme').addEventListener('click', function(){
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try{ localStorage.setItem('pj-theme', next); }catch(e){}
+  });
+  var all = [];
+  var activeCat = 'all';
+  var query = '';
+  var sortBy = 'new';
+  var GRADIENTS = [
+    ['#F6D8C8','#E8B39A'], ['#D9E4DD','#B5CCC2'], ['#F1E4CF','#E0C9A3'],
+    ['#E5DDE8','#C9BBD4'], ['#F4E1D2','#D9A88A'], ['#DDE6E8','#B8CBD0']
+  ];
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function slugify(s){ return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function genCover(title){
+    var h = 0;
+    for(var i=0;i<title.length;i++) h = (h*31 + title.charCodeAt(i)) >>> 0;
+    var g = GRADIENTS[h % GRADIENTS.length];
+    var initials = title.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w[0]; }).join('').toUpperCase();
+    return '<div class="cover-gen" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')"><span>'+esc(initials)+'</span></div>';
+  }
+  function statusMeta(status){
+    var s = String(status||'live').toLowerCase();
+    var map = {
+      live:{cls:'live',txt:'Live'},
+      progress:{cls:'progress',txt:'In progress'},
+      concept:{cls:'concept',txt:'Concept'},
+      archived:{cls:'archived',txt:'Archived'}
+    };
+    return map[s] || map.live;
+  }
+  function liveUrl(p){
+    if(p.source === 'external' && p.url) return p.url;
+    if(p.source === 'upload') return 'projects/' + (p.slug||slugify(p.title)) + '/' + (p.mainFile || 'index.html');
+    return p.url || '';
+  }
+  function render(){
+    var list = all.filter(function(p){
+      if(activeCat !== 'all' && p.category !== activeCat) return false;
+      if(!query) return true;
+      var hay = (p.title + ' ' + (p.description||'') + ' ' + (p.tags||[]).join(' ')).toLowerCase();
+      return hay.indexOf(query.toLowerCase()) !== -1;
+    });
+    list.sort(function(a,b){
+      if(sortBy === 'featured'){
+        if((b.featured?1:0) !== (a.featured?1:0)) return (b.featured?1:0) - (a.featured?1:0);
+      }
+      if(sortBy === 'az') return a.title.localeCompare(b.title);
+      var ay = Number(a.year)||0, by = Number(b.year)||0;
+      return sortBy === 'old' ? ay - by : by - ay;
+    });
+    var grid = $('#grid');
+    grid.innerHTML = list.map(function(p){
+      var st = statusMeta(p.status);
+      var cover = p.cover
+        ? '<img src="'+esc(p.cover)+'" alt="" loading="lazy">'
+        : genCover(p.title);
+      return '<article class="card" tabindex="0" data-id="'+esc(p.id)+'">'+
+        '<div class="cover">'+cover+'<span class="pill '+st.cls+'">'+st.txt+'</span></div>'+
+        '<div class="card-body"><h3>'+esc(p.title)+'</h3>'+
+        '<p>'+esc(p.description||'')+'</p>'+
+        '<div class="tags">'+(p.tags||[]).slice(0,4).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div></div>'+
+        '<div class="card-foot"><span>'+esc(p.year||'')+'</span><span class="go">Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>'+
+      '</article>';
+    }).join('');
+    $('#empty').hidden = list.length !== 0;
+    grid.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('click', function(){ openModal(card.dataset.id); });
+      card.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openModal(card.dataset.id); }
+      });
+    });
+  }
+  function openModal(id){
+    var p = all.filter(function(x){ return String(x.id) === String(id); })[0];
+    if(!p) return;
+    var st = statusMeta(p.status);
+    $('#m-cover').innerHTML = p.cover
+      ? '<img src="'+esc(p.cover)+'" alt="">'
+      : genCover(p.title);
+    $('#m-title').textContent = p.title;
+    $('#m-meta').innerHTML = '<span class="pill '+st.cls+'">'+st.txt+'</span>' +
+      (p.category ? '<span>'+esc(p.category)+'</span>' : '') +
+      (p.year ? '<span>'+esc(p.year)+'</span>' : '');
+    $('#m-desc').textContent = p.description || '';
+    $('#m-tags').innerHTML = (p.tags||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('');
+    var url = liveUrl(p);
+    var acts = '';
+    if(url) acts += '<a class="btn btn-primary" href="'+esc(url)+'" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>';
+    if(p.repoUrl) acts += '<a class="btn btn-secondary" href="'+esc(p.repoUrl)+'" target="_blank" rel="noopener">Source code</a>';
+    if(!acts) acts = '<span class="small" style="color:var(--muted);font-size:.85rem">No link available yet.</span>';
+    $('#m-actions').innerHTML = acts;
+    $('#modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    $('#modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  $$('#modal [data-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  function buildCats(){
+    var cats = [];
+    all.forEach(function(p){ if(p.category && cats.indexOf(p.category) === -1) cats.push(p.category); });
+    cats.sort();
+    var html = '<button class="chip active" data-cat="all">All</button>';
+    cats.forEach(function(c){ html += '<button class="chip" data-cat="'+esc(c)+'">'+esc(c)+'</button>'; });
+    $('#filters').innerHTML = html;
+    $('#filters').querySelectorAll('.chip').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeCat = btn.dataset.cat;
+        $$('#filters .chip').forEach(function(b){ b.classList.toggle('active', b === btn); });
+        render();
+      });
+    });
+  }
+  function updateStats(){
+    $('#stat-total').textContent = all.length;
+    var cats = {};
+    var years = [];
+    all.forEach(function(p){
+      if(p.category) cats[p.category] = 1;
+      if(p.year) years.push(Number(p.year));
+    });
+    $('#stat-cats').textContent = Object.keys(cats).length;
+    if(years.length){
+      var min = Math.min.apply(null, years), max = Math.max.apply(null, years);
+      $('#stat-years').textContent = min === max ? String(min) : min + '–' + max;
+    }
+  }
+  $('#year').textContent = new Date().getFullYear();
+  fetch('data/projects.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      all = (d.projects || []).filter(function(p){ return p.published !== false; });
+      updateStats();
+      buildCats();
+      render();
+    })
+    .catch(function(err){
+      console.warn('Could not load projects.json', err);
+      all = window.__SEED__ || [];
+      updateStats();
+      buildCats();
+      render();
+    });
+  $('#q').addEventListener('input', function(e){ query = e.target.value; render(); });
+  $('#sort').addEventListener('change', function(e){ sortBy = e.target.value; render(); });
+  var top = $('#top');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      top.classList.toggle('scrolled', window.scrollY > 8);
+    });
+  }, { passive: true });
+})();
+</script>
+<script>
+window.__SEED__ = [
+  { id:'seed-1', title:'Romaannexus', slug:'romaannexus', description:'Digital solutions studio — websites, e-commerce, advertising and media.', category:'web', tags:['WordPress','E-commerce','Design'], status:'live', year:2025, source:'external', url:'https://romaannexus.online' },
+  { id:'seed-2', title:'Savia Pakistan', slug:'savia', description:'Fashion e-commerce store built with WordPress and WooCommerce.', category:'web', tags:['WooCommerce','Store'], status:'live', year:2025, source:'external', url:'https://saviapakistan.shop' },
+  { id:'seed-3', title:'Nabi: The Timeless Path', slug:'nabi', description:'Story-led educational game about the prophets, delivered in the browser.', category:'game', tags:['Phaser','PWA'], status:'live', year:2025, source:'external', url:'https://nabiagame.netlify.app/' }
+];
+</script>
+</body>
+</html>

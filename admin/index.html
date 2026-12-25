@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F6F0; --bg-alt:#F1EFE8; --surface:#FFFFFF;
+  --text:#181818; --muted:#646464;
+  --accent:#E36B3F; --accent-btn:#D65A2F; --accent-btn-hover:#C24E27;
+  --sage:#557C71; --champagne:#D6A86A; --border:#E7E3DA;
+  --danger:#C84B31; --ok:#1e7d4f;
+  --shadow:0 1px 2px rgba(20,18,12,.04),0 8px 24px rgba(20,18,12,.06);
+  --radius:14px;
+  --head:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:4rem}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+p{color:var(--muted)}
+a{color:inherit}
+ul{list-style:none}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--text)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2rem,1020px);margin-inline:auto}
+.bar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--head);font-weight:700}
+.brand-mark{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--accent-btn);color:#fff;font-size:.75rem;font-weight:700}
+.conn{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#bbb}
+.dot.on{background:var(--ok);box-shadow:0 0 0 3px rgba(30,125,79,.15)}
+.view{padding:2rem 0}
+.view[hidden]{display:none}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1.25rem}
+.panel h2{font-size:1.25rem;margin-bottom:.4rem}
+.panel > p{margin-bottom:1.1rem;font-size:.9rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+label{display:flex;flex-direction:column;gap:.35rem;font-family:var(--head);font-weight:600;font-size:.78rem;letter-spacing:.02em}
+input[type=text],input[type=password],input[type=url],input[type=number],select,textarea{
+  width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-weight:400;font-family:var(--body);font-size:.92rem;transition:border-color .2s,box-shadow .2s
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,107,63,.14)}
+textarea{min-height:90px;resize:vertical}
+.check{flex-direction:row;align-items:center;gap:.5rem;cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--accent-btn)}
+.radio{flex-direction:row;align-items:center;gap:.5rem;font-weight:500;font-size:.88rem;cursor:pointer;display:inline-flex;margin-right:1.2rem}
+.radio input{accent-color:var(--accent-btn)}
+fieldset{border:none;padding:0;margin:1rem 0}
+legend{font-family:var(--head);font-weight:600;font-size:.78rem;margin-bottom:.5rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem 1.15rem;border-radius:100px;font-family:var(--head);font-weight:600;font-size:.85rem;border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--accent-btn);color:#fff}
+.btn-primary:hover{background:var(--accent-btn-hover)}
+.btn-secondary{border-color:var(--border);background:var(--surface);color:var(--text)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+.btn-danger:hover{background:var(--danger);color:#fff}
+.btn-sm{padding:.4rem .75rem;font-size:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.status{margin-top:1rem;padding:.75rem 1rem;border-radius:10px;font-size:.88rem;font-weight:500}
+.status.ok{background:rgba(30,125,79,.1);color:var(--ok);border:1px solid rgba(30,125,79,.3)}
+.status.err{background:rgba(200,75,49,.08);color:var(--danger);border:1px solid rgba(200,75,49,.3)}
+.status.info{background:var(--bg-alt);color:var(--muted);border:1px solid var(--border)}
+.status[hidden]{display:none}
+.tabs{display:flex;gap:.4rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:.6rem;flex-wrap:wrap}
+.tab-btn{padding:.55rem 1rem;border-radius:100px;border:1px solid transparent;background:transparent;font-family:var(--head);font-weight:600;font-size:.85rem;color:var(--muted);transition:all .2s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{background:var(--accent-btn);color:#fff}
+.tab[hidden]{display:none}
+.drop{border:2px dashed var(--border);border-radius:var(--radius);padding:2rem 1.2rem;text-align:center;background:var(--bg-alt);transition:border-color .2s,background .2s;cursor:pointer}
+.drop.over{border-color:var(--accent);background:rgba(227,107,63,.06)}
+.drop p{font-size:.9rem;margin-bottom:1rem}
+.drop-btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.file-list{margin-top:1rem;display:flex;flex-direction:column;gap:.4rem;max-height:260px;overflow:auto}
+.file-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem .7rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.82rem}
+.file-row .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row .meta{color:var(--muted);font-size:.75rem;white-space:nowrap}
+.file-row button{border:none;background:transparent;color:var(--danger);font-size:.75rem;font-weight:600}
+.proj-row{display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin-bottom:.75rem}
+.proj-thumb{width:64px;height:48px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--bg-alt);display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:.85rem;color:rgba(24,24,24,.4)}
+.proj-thumb img{width:100%;height:100%;object-fit:cover}
+.proj-info{flex:1;min-width:0}
+.proj-info h4{font-family:var(--head);font-size:.95rem;margin-bottom:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-info p{font-size:.78rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-actions{display:flex;gap:.4rem;flex-shrink:0}
+.help ol{padding-left:1.2rem;font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:.35rem}
+.help code{background:var(--bg-alt);padding:.1rem .4rem;border-radius:4px;font-size:.85em}
+@media(max-width:700px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .proj-row{flex-wrap:wrap}
+  .proj-actions{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">AJ</span>
+      <span>Admin · Projects</span>
+    </a>
+    <div class="conn">
+      <span class="dot" id="dot"></span>
+      <span id="conn-label">Not connected</span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <section class="view" id="view-connect">
+    <div class="panel">
+      <h2>Connect to GitHub</h2>
+      <p>This panel writes to your repository using a fine-grained personal access token. The token is stored only in this browser tab's session storage.</p>
+      <div class="grid-2">
+        <label>GitHub username
+          <input type="text" id="c-owner" placeholder="Asadjevan" autocomplete="username">
+        </label>
+        <label>Repository
+          <input type="text" id="c-repo" placeholder="projects" autocomplete="off">
+        </label>
+        <label>Branch
+          <input type="text" id="c-branch" value="main" autocomplete="off">
+        </label>
+        <label>Fine-grained token
+          <input type="password" id="c-token" placeholder="github_pat_…" autocomplete="off">
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-connect">Connect</button>
+      </div>
+      <div class="status err" id="connect-status" hidden></div>
+    </div>
+    <div class="panel help">
+      <h3 style="margin-bottom:.7rem">How to create the token</h3>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><strong>github.com/settings/personal-access-tokens/new</strong></a>.</li>
+        <li>Token name: <code>portfolio-admin</code>. Expiration: choose a date you will remember.</li>
+        <li>Repository access → <strong>Only select repositories</strong> → pick your projects repo.</li>
+        <li>Repository permissions → <strong>Contents: Read and write</strong>. Everything else can stay "No access".</li>
+        <li>Generate and copy the token, then paste it above.</li>
+      </ol>
+      <p style="margin-top:1rem;font-size:.82rem">The token never leaves this browser tab. Closing the tab clears it.</p>
+    </div>
+  </section>
+  <section class="view" id="view-app" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="add" role="tab">Add project</button>
+      <button class="tab-btn" data-tab="manage" role="tab">Manage</button>
+      <button class="tab-btn" data-tab="settings" role="tab">Settings</button>
+    </div>
+    <div class="tab" id="tab-add">
+      <form id="project-form" class="panel">
+        <h2 id="form-title">Add a project</h2>
+        <p>Fill in the details, attach the files, save. Everything is committed to GitHub in one go.</p>
+        <input type="hidden" id="edit-id">
+        <div class="grid-2">
+          <label>Title *
+            <input type="text" id="p-title" required placeholder="Nabi: The Timeless Path">
+          </label>
+          <label>Slug (URL name)
+            <input type="text" id="p-slug" placeholder="auto from title">
+          </label>
+          <label>Category
+            <select id="p-category">
+              <option value="web">Web</option>
+              <option value="game">Game</option>
+              <option value="ai">AI</option>
+              <option value="experiment">Experiment</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="p-status">
+              <option value="live">Live</option>
+              <option value="progress">In progress</option>
+              <option value="concept">Concept</option>
+              <option value="archived">Archived</option>
+            </select>
+          </label>
+          <label>Year
+            <input type="number" id="p-year" placeholder="2025" min="2000" max="2100">
+          </label>
+          <label>Tags (comma separated)
+            <input type="text" id="p-tags" placeholder="Phaser, PWA, Education">
+          </label>
+        </div>
+        <label style="margin-top:.9rem">Description
+          <textarea id="p-desc" placeholder="A short description shown on the card and in the detail view."></textarea>
+        </label>
+        <label class="check" style="margin-top:.9rem">
+          <input type="checkbox" id="p-featured"> Featured (shows first)
+        </label>
+        <fieldset>
+          <legend>Project source</legend>
+          <label class="radio"><input type="radio" name="src" value="upload" checked> Upload files</label>
+          <label class="radio"><input type="radio" name="src" value="external"> External URL</label>
+        </fieldset>
+        <div id="src-upload">
+          <div class="drop" id="drop">
+            <p>Drag &amp; drop files or a folder here</p>
+            <div class="drop-btns">
+              <button type="button" class="btn btn-secondary btn-sm" id="pick-files">Choose files</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="pick-folder">Choose folder</button>
+            </div>
+            <input type="file" id="file-input" multiple hidden>
+            <input type="file" id="folder-input" webkitdirectory multiple hidden>
+          </div>
+          <ul class="file-list" id="file-list"></ul>
+          <label style="margin-top:.9rem">Main file (the page that opens)
+            <select id="p-main"><option value="">No files yet</option></select>
+          </label>
+          <p style="font-size:.78rem;margin-top:.4rem">If your project has an <code>index.html</code>, it is picked automatically. Otherwise pick the file you want visitors to land on.</p>
+        </div>
+        <div id="src-external" hidden>
+          <div class="grid-2" style="margin-top:.9rem">
+            <label>Live URL
+              <input type="url" id="p-url" placeholder="https://example.com">
+            </label>
+            <label>Source code URL (optional)
+              <input type="url" id="p-repo-url" placeholder="https://github.com/…">
+            </label>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="btn-save">Save project</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset">Reset form</button>
+        </div>
+        <div class="status" id="save-status" hidden></div>
+      </form>
+    </div>
+    <div class="tab" id="tab-manage" hidden>
+      <div class="panel">
+        <h2>Manage projects</h2>
+        <p>Edit or delete existing entries. Changes are committed to GitHub immediately.</p>
+        <div id="manage-list"></div>
+      </div>
+    </div>
+    <div class="tab" id="tab-settings" hidden>
+      <div class="panel">
+        <h2>Repository</h2>
+        <p id="repo-info"></p>
+        <div class="actions">
+          <button class="btn btn-secondary" id="btn-reload">Reload projects.json</button>
+          <button class="btn btn-danger" id="btn-disconnect">Disconnect</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Backup</h2>
+        <p>Download a copy of the current project data, or restore one you saved earlier.</p>
+        <div class="actions">
+          <button class="btn btn-secondary" id="btn-export">Export projects.json</button>
+          <label class="btn btn-secondary" style="margin:0">
+            Import projects.json
+            <input type="file" id="import-file" accept="application/json" hidden>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var S = {
+    owner: '', repo: '', branch: 'main', token: '',
+    projects: [], jsonSha: null,
+    files: [],
+    editingId: null,
+    editingSlug: null
+  };
+  var API = 'https://api.github.com';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function slugify(s){ return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function b64Encode(text){
+    var bytes = new TextEncoder().encode(text);
+    var bin = '';
+    for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64Decode(str){
+    var bin = atob(str.replace(/\s/g,''));
+    var bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function fileToBase64(file){
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){ resolve(r.result.split(',')[1]); };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+  function status(msg, type){
+    var el = $('#save-status');
+    if(!el) return;
+    el.textContent = msg;
+    el.className = 'status ' + (type || 'info');
+    el.hidden = !msg;
+  }
+  function setConn(on, label){
+    $('#dot').classList.toggle('on', on);
+    $('#conn-label').textContent = label || (on ? 'Connected' : 'Not connected');
+  }
+  function gh(path, opts){
+    opts = opts || {};
+    var headers = {
+      'Authorization': 'Bearer ' + S.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if(opts.body) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+  }
+  async function ghJson(path, opts){
+    var res = await gh(path, opts);
+    var text = await res.text();
+    var data = null;
+    try{ data = text ? JSON.parse(text) : null; }catch(e){}
+    if(!res.ok){
+      var msg = (data && data.message) ? data.message : ('HTTP ' + res.status);
+      var err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+  async function connect(){
+    S.owner = $('#c-owner').value.trim();
+    S.repo = $('#c-repo').value.trim();
+    S.branch = $('#c-branch').value.trim() || 'main';
+    S.token = $('#c-token').value.trim();
+    if(!S.owner || !S.repo || !S.token){
+      return showConnectError('Owner, repository and token are required.');
+    }
+    $('#btn-connect').disabled = true;
+    $('#btn-connect').textContent = 'Connecting…';
+    showConnectError('');
+    try{
+      await ghJson('/repos/' + S.owner + '/' + S.repo);
+      try{
+        var file = await ghJson('/repos/' + S.owner + '/' + S.repo + '/contents/data/projects.json?ref=' + S.branch);
+        S.jsonSha = file.sha;
+        var parsed = JSON.parse(b64Decode(file.content));
+        S.projects = parsed.projects || [];
+      }catch(e){
+        if(e.status === 404){
+          S.projects = [];
+          S.jsonSha = null;
+        } else {
+          throw e;
+        }
+      }
+      try{ sessionStorage.setItem('pj-token', S.token); }catch(e){}
+      try{
+        localStorage.setItem('pj-owner', S.owner);
+        localStorage.setItem('pj-repo', S.repo);
+        localStorage.setItem('pj-branch', S.branch);
+      }catch(e){}
+      setConn(true, S.owner + '/' + S.repo + ' · ' + S.branch);
+      $('#view-connect').hidden = true;
+      $('#view-app').hidden = false;
+      $('#repo-info').textContent = S.owner + '/' + S.repo + ' — branch ' + S.branch;
+      renderManage();
+    }catch(e){
+      showConnectError(e.message || 'Could not connect. Check the token permissions and repository name.');
+    }finally{
+      $('#btn-connect').disabled = false;
+      $('#btn-connect').textContent = 'Connect';
+    }
+  }
+  function showConnectError(msg){
+    var el = $('#connect-status');
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
+  function disconnect(){
+    S.token = '';
+    try{ sessionStorage.removeItem('pj-token'); }catch(e){}
+    S.projects = []; S.jsonSha = null;
+    setConn(false);
+    $('#view-app').hidden = true;
+    $('#view-connect').hidden = false;
+  }
+  $$('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $$('.tab-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      $$('.tab').forEach(function(t){ t.hidden = t.id !== 'tab-' + btn.dataset.tab; });
+      if(btn.dataset.tab === 'manage') renderManage();
+    });
+  });
+  $$('input[name="src"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var upload = $('input[name="src"]:checked').value === 'upload';
+      $('#src-upload').hidden = !upload;
+      $('#src-external').hidden = upload;
+    });
+  });
+  function addPendingFiles(list){
+    var arr = Array.prototype.slice.call(list);
+    if(!arr.length) return;
+    Promise.all(arr.map(function(file){
+      var rel = file.webkitRelativePath ? file.webkitRelativePath.split('/').slice(1).join('/') : file.name;
+      if(!rel) rel = file.name;
+      return fileToBase64(file).then(function(b64){
+        return { name: file.name, relative: rel, size: file.size, type: file.type, base64: b64 };
+      });
+    })).then(function(items){
+      items.forEach(function(item){
+        S.files = S.files.filter(function(f){ return f.relative !== item.relative; });
+        S.files.push(item);
+      });
+      renderFileList();
+      updateMainOptions();
+    }).catch(function(e){
+      status('Could not read one of the files: ' + e.message, 'err');
+    });
+  }
+  function renderFileList(){
+    var el = $('#file-list');
+    if(!S.files.length){ el.innerHTML = ''; return; }
+    el.innerHTML = S.files.map(function(f, i){
+      var kb = f.size > 1024*1024 ? (f.size/1024/1024).toFixed(1)+' MB' : Math.max(1, Math.round(f.size/1024))+' KB';
+      return '<li class="file-row"><span class="name">' + esc(f.relative) + '</span><span class="meta">' + kb + '</span><button type="button" data-remove="' + i + '">Remove</button></li>';
+    }).join('');
+    el.querySelectorAll('[data-remove]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        S.files.splice(Number(btn.dataset.remove), 1);
+        renderFileList();
+        updateMainOptions();
+      });
+    });
+  }
+  function updateMainOptions(){
+    var sel = $('#p-main');
+    var htmlFiles = S.files.filter(function(f){ return /\.html?$/i.test(f.relative); });
+    if(!htmlFiles.length){
+      sel.innerHTML = '<option value="">No HTML files uploaded</option>';
+      return;
+    }
+    var current = sel.value;
+    sel.innerHTML = htmlFiles.map(function(f){
+      return '<option value="' + esc(f.relative) + '">' + esc(f.relative) + '</option>';
+    }).join('');
+    var preferred = htmlFiles.filter(function(f){ return /^index\.html?$/i.test(f.relative); })[0] ||
+                    htmlFiles.filter(function(f){ return /\.html?$/i.test(f.name); })[0] || htmlFiles[0];
+    if(current && htmlFiles.some(function(f){ return f.relative === current; })) sel.value = current;
+    else sel.value = preferred.relative;
+  }
+  $('#pick-files').addEventListener('click', function(){ $('#file-input').click(); });
+  $('#pick-folder').addEventListener('click', function(){ $('#folder-input').click(); });
+  $('#file-input').addEventListener('change', function(e){ addPendingFiles(e.target.files); e.target.value = ''; });
+  $('#folder-input').addEventListener('change', function(e){ addPendingFiles(e.target.files); e.target.value = ''; });
+  var drop = $('#drop');
+  ['dragenter','dragover'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function(e){
+    var items = e.dataTransfer.items;
+    if(items && items.length && items[0].webkitGetAsEntry){
+      var entries = [];
+      for(var i=0;i<items.length;i++){
+        var entry = items[i].webkitGetAsEntry();
+        if(entry) entries.push(entry);
+      }
+      collectEntries(entries).then(function(files){
+        if(files.length) addPendingFiles(files);
+      });
+    } else {
+      addPendingFiles(e.dataTransfer.files);
+    }
+  });
+  function collectEntries(entries){
+    var out = [];
+    function walk(entry, path){
+      return new Promise(function(resolve){
+        if(entry.isFile){
+          entry.file(function(file){
+            try{
+              Object.defineProperty(file, 'webkitRelativePath', { value: path + file.name, configurable: true });
+            }catch(e){}
+            out.push(file);
+            resolve();
+          }, resolve);
+        } else if(entry.isDirectory){
+          var reader = entry.createReader();
+          var all = [];
+          var read = function(){
+            reader.readEntries(function(batch){
+              if(!batch.length){ resolve(Promise.all(all.map(function(en){ return walk(en, path + entry.name + '/'); }))); return; }
+              all = all.concat(Array.prototype.slice.call(batch));
+              read();
+            }, resolve);
+          };
+          read();
+        } else resolve();
+      });
+    }
+    return Promise.all(entries.map(function(en){ return walk(en, ''); })).then(function(){ return out; });
+  }
+  async function commitFiles(files, message){
+    var base = '/repos/' + S.owner + '/' + S.repo;
+    var ref = await ghJson(base + '/git/ref/heads/' + S.branch);
+    var baseCommitSha = ref.object.sha;
+    var baseCommit = await ghJson(base + '/git/commits/' + baseCommitSha);
+    var baseTreeSha = baseCommit.tree.sha;
+    var tree = [];
+    for(var i=0;i<files.length;i++){
+      var f = files[i];
+      if(f.delete){
+        tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
+        continue;
+      }
+      var blob = await ghJson(base + '/git/blobs', {
+        method: 'POST',
+        body: { content: f.base64, encoding: 'base64' }
+      });
+      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    var newTree = await ghJson(base + '/git/trees', {
+      method: 'POST',
+      body: { base_tree: baseTreeSha, tree: tree }
+    });
+    var newCommit = await ghJson(base + '/git/commits', {
+      method: 'POST',
+      body: { message: message, tree: newTree.sha, parents: [baseCommitSha] }
+    });
+    await ghJson(base + '/git/refs/heads/' + S.branch, {
+      method: 'PATCH',
+      body: { sha: newCommit.sha, force: false }
+    });
+    return newCommit.sha;
+  }
+  async function listProjectFiles(slug){
+    var base = '/repos/' + S.owner + '/' + S.repo;
+    var tree = await ghJson(base + '/git/trees/' + S.branch + '?recursive=1');
+    var prefix = 'projects/' + slug + '/';
+    return (tree.tree || []).filter(function(t){ return t.path.indexOf(prefix) === 0 && t.type === 'blob'; }).map(function(t){ return t.path; });
+  }
+  function projectToJson(){
+    return JSON.stringify({ updated: new Date().toISOString(), projects: S.projects }, null, 2);
+  }
+  async function saveProject(e){
+    e.preventDefault();
+    var title = $('#p-title').value.trim();
+    if(!title){ status('Title is required.', 'err'); return; }
+    var slug = ($('#p-slug').value.trim() || slugify(title));
+    if(!slug){ status('Could not create a slug from the title.', 'err'); return; }
+    var source = $('input[name="src"]:checked').value;
+    var id = $('#edit-id').value || uid();
+    var editing = Boolean(S.editingId);
+    var oldSlug = S.editingSlug;
+    var project = {
+      id: id,
+      title: title,
+      slug: slug,
+      description: $('#p-desc').value.trim(),
+      category: $('#p-category').value,
+      status: $('#p-status').value,
+      year: Number($('#p-year').value) || null,
+      tags: $('#p-tags').value.split(',').map(function(t){ return t.trim(); }).filter(Boolean),
+      featured: $('#p-featured').checked,
+      published: true,
+      source: source
+    };
+    var commit = [];
+    if(source === 'upload'){
+      if(!S.files.length){
+        status('Add at least one file to upload.', 'err');
+        return;
+      }
+      var main = $('#p-main').value || S.files.filter(function(f){ return /\.html?$/i.test(f.relative); })[0]?.relative || S.files[0].relative;
+      project.mainFile = main;
+      var coverFile = S.files.filter(function(f){ return /\.(png|jpe?g|webp|gif|svg)$/i.test(f.relative); })[0];
+      if(coverFile) project.cover = 'projects/' + slug + '/' + coverFile.relative;
+      if(editing && oldSlug && oldSlug !== slug){
+        var oldPaths = await listProjectFiles(oldSlug);
+        oldPaths.forEach(function(p){ commit.push({ path: p, delete: true }); });
+      }
+      S.files.forEach(function(f){
+        commit.push({ path: 'projects/' + slug + '/' + f.relative, base64: f.base64 });
+      });
+    } else {
+      var url = $('#p-url').value.trim();
+      if(!url){ status('Live URL is required for an external project.', 'err'); return; }
+      project.url = url;
+      project.repoUrl = $('#p-repo-url').value.trim();
+    }
+    var idx = -1;
+    S.projects.forEach(function(p, i){ if(String(p.id) === String(id)) idx = i; });
+    if(idx >= 0) S.projects[idx] = project;
+    else S.projects.unshift(project);
+    commit.push({ path: 'data/projects.json', base64: b64Encode(projectToJson()) });
+    $('#btn-save').disabled = true;
+    $('#btn-save').textContent = 'Saving…';
+    status('', '');
+    try{
+      var sha = await commitFiles(commit, 'projects: save "' + title + '"');
+      status('Saved — commit ' + sha.slice(0,7) + '. GitHub Pages will update in about a minute.', 'ok');
+      resetForm();
+      renderManage();
+    }catch(err){
+      status('Save failed: ' + (err.message || err), 'err');
+    }finally{
+      $('#btn-save').disabled = false;
+      $('#btn-save').textContent = 'Save project';
+    }
+  }
+  function resetForm(){
+    $('#project-form').reset();
+    $('#edit-id').value = '';
+    $('#p-slug').value = '';
+    $('#p-year').value = '';
+    S.files = [];
+    S.editingId = null;
+    S.editingSlug = null;
+    $('#form-title').textContent = 'Add a project';
+    renderFileList();
+    updateMainOptions();
+    $('#src-upload').hidden = false;
+    $('#src-external').hidden = true;
+    status('', '');
+  }
+  function renderManage(){
+    var el = $('#manage-list');
+    if(!S.projects.length){
+      el.innerHTML = '<p>No projects yet. Add your first one from the <strong>Add project</strong> tab.</p>';
+      return;
+    }
+    el.innerHTML = S.projects.map(function(p){
+      var thumb = p.cover
+        ? '<img src="../' + esc(p.cover) + '" alt="" onerror="this.remove()">'
+        : '<span>' + esc((p.title||'?').slice(0,2).toUpperCase()) + '</span>';
+      return '<div class="proj-row">' +
+        '<div class="proj-thumb">' + thumb + '</div>' +
+        '<div class="proj-info"><h4>' + esc(p.title) + '</h4><p>' + esc(p.category) + ' · ' + esc(p.status) + ' · ' + esc(p.year || '—') + '</p></div>' +
+        '<div class="proj-actions">' +
+          '<button class="btn btn-secondary btn-sm" data-edit="' + esc(p.id) + '">Edit</button>' +
+          '<button class="btn btn-danger btn-sm" data-del="' + esc(p.id) + '">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    el.querySelectorAll('[data-edit]').forEach(function(b){ b.addEventListener('click', function(){ editProject(b.dataset.edit); }); });
+    el.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click', function(){ deleteProject(b.dataset.del); }); });
+  }
+  function editProject(id){
+    var p = S.projects.filter(function(x){ return String(x.id) === String(id); })[0];
+    if(!p) return;
+    S.editingId = p.id;
+    S.editingSlug = p.slug;
+    S.files = [];
+    $('#edit-id').value = p.id;
+    $('#p-title').value = p.title || '';
+    $('#p-slug').value = p.slug || '';
+    $('#p-desc').value = p.description || '';
+    $('#p-category').value = p.category || 'web';
+    $('#p-status').value = p.status || 'live';
+    $('#p-year').value = p.year || '';
+    $('#p-tags').value = (p.tags || []).join(', ');
+    $('#p-featured').checked = Boolean(p.featured);
+    var isExternal = p.source === 'external';
+    $$('input[name="src"]').forEach(function(r){ r.checked = r.value === (isExternal ? 'external' : 'upload'); });
+    $('#src-upload').hidden = isExternal;
+    $('#src-external').hidden = !isExternal;
+    $('#p-url').value = p.url || '';
+    $('#p-repo-url').value = p.repoUrl || '';
+    $('#form-title').textContent = 'Edit project';
+    renderFileList();
+    updateMainOptions();
+    status('Editing "' + p.title + '". Upload new files to replace the current ones, or leave empty to keep the existing files.', 'info');
+    $$('.tab-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === 'add'); });
+    $$('.tab').forEach(function(t){ t.hidden = t.id !== 'tab-add'; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  async function deleteProject(id){
+    var p = S.projects.filter(function(x){ return String(x.id) === String(id); })[0];
+    if(!p) return;
+    if(!confirm('Delete "' + p.title + '"? This removes it from the site and deletes its uploaded files.')) return;
+    var commit = [];
+    if(p.source === 'upload' && p.slug){
+      try{
+        var paths = await listProjectFiles(p.slug);
+        paths.forEach(function(path){ commit.push({ path: path, delete: true }); });
+      }catch(e){
+        console.warn('Could not list project files', e);
+      }
+    }
+    S.projects = S.projects.filter(function(x){ return String(x.id) !== String(id); });
+    commit.push({ path: 'data/projects.json', base64: b64Encode(projectToJson()) });
+    try{
+      var sha = await commitFiles(commit, 'projects: delete "' + p.title + '"');
+      renderManage();
+      status('Deleted — commit ' + sha.slice(0,7) + '.', 'ok');
+    }catch(e){
+      status('Delete failed: ' + (e.message || e), 'err');
+    }
+  }
+  $('#btn-export').addEventListener('click', function(){
+    var blob = new Blob([projectToJson()], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'projects.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $('#import-file').addEventListener('change', function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var parsed = JSON.parse(reader.result);
+        if(!parsed.projects || !Array.isArray(parsed.projects)) throw new Error('Missing "projects" array');
+        S.projects = parsed.projects;
+        renderManage();
+        status('Imported ' + S.projects.length + ' projects. Click "Save project" or use Manage to commit them.', 'info');
+      }catch(err){
+        status('Import failed: ' + err.message, 'err');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+  $('#btn-reload').addEventListener('click', function(){ connect(); });
+  $('#btn-disconnect').addEventListener('click', disconnect);
+  $('#btn-connect').addEventListener('click', connect);
+  $('#project-form').addEventListener('submit', saveProject);
+  $('#btn-reset').addEventListener('click', resetForm);
+  try{
+    var o = localStorage.getItem('pj-owner'), r = localStorage.getItem('pj-repo'), b = localStorage.getItem('pj-branch');
+    var t = sessionStorage.getItem('pj-token');
+    if(o) $('#c-owner').value = o;
+    if(r) $('#c-repo').value = r;
+    if(b) $('#c-branch').value = b;
+    if(t){
+      $('#c-token').value = t;
+      connect();
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

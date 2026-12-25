@@ -1,0 +1,103 @@
+{
+  "updated": "2026-01-01T00:00:00.000Z",
+  "projects": [
+    {
+      "id": "romaannexus",
+      "title": "Romaannexus",
+      "slug": "romaannexus",
+      "description": "Digital solutions studio — websites, e-commerce, advertising and media editing for businesses.",
+      "category": "web",
+      "status": "live",
+      "year": 2025,
+      "tags": ["WordPress", "WooCommerce", "Design", "Business"],
+      "featured": true,
+      "published": true,
+      "source": "external",
+      "url": "https://romaannexus.online"
+    },
+    {
+      "id": "savia",
+      "title": "Savia Pakistan",
+      "slug": "savia-pakistan",
+      "description": "Fashion e-commerce store built with WordPress and WooCommerce, including catalogue, cart and checkout.",
+      "category": "web",
+      "status": "live",
+      "year": 2025,
+      "tags": ["WooCommerce", "E-commerce", "Store"],
+      "featured": false,
+      "published": true,
+      "source": "external",
+      "url": "https://saviapakistan.shop"
+    },
+    {
+      "id": "deenly",
+      "title": "DeenlyTutors",
+      "slug": "deenlytutors",
+      "description": "Tutoring service website with programme information, pricing, booking interaction and WhatsApp-first contact.",
+      "category": "web",
+      "status": "live",
+      "year": 2025,
+      "tags": ["HTML", "CSS", "JavaScript", "Education"],
+      "featured": false,
+      "published": true,
+      "source": "external",
+      "url": "https://www.deenlytutors.com/"
+    },
+    {
+      "id": "nabi",
+      "title": "Nabi: The Timeless Path",
+      "slug": "nabi",
+      "description": "Story-led educational game about the prophets, delivered in the browser and installable as a PWA.",
+      "category": "game",
+      "status": "live",
+      "year": 2025,
+      "tags": ["Phaser", "PWA", "Education", "Story"],
+      "featured": true,
+      "published": true,
+      "source": "external",
+      "url": "https://nabiagame.netlify.app/"
+    },
+    {
+      "id": "worldmap",
+      "title": "World Map Guess",
+      "slug": "world-map",
+      "description": "Educational geography guessing game with interactive map challenges.",
+      "category": "game",
+      "status": "live",
+      "year": 2025,
+      "tags": ["Geography", "Interactive", "Game"],
+      "featured": false,
+      "published": true,
+      "source": "external",
+      "url": "https://asadjevan.github.io/world-map/"
+    },
+    {
+      "id": "dispatch",
+      "title": "Dispatch Simulation",
+      "slug": "dispatch",
+      "description": "Simulation and management experience inspired by dispatching and operational workflows.",
+      "category": "game",
+      "status": "live",
+      "year": 2025,
+      "tags": ["Simulation", "Management"],
+      "featured": false,
+      "published": true,
+      "source": "external",
+      "url": "https://asadjevan.github.io/Dispatch-Games/"
+    },
+    {
+      "id": "ml-classification",
+      "title": "Machine Learning Classification",
+      "slug": "ml-classification",
+      "description": "Academic and practice work exploring classification and data analysis with Decision Trees, SVM and Python.",
+      "category": "ai",
+      "status": "concept",
+      "year": 2024,
+      "tags": ["Python", "Colab", "Kaggle", "SVM"],
+      "featured": false,
+      "published": true,
+      "source": "external",
+      "url": ""
+    }
+  ]
+}
